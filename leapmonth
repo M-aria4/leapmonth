@@ -1,0 +1,29 @@
+package maria.leapmouth;
+  import java.util.Scanner;
+public class Leapmouth {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        int year;
+        boolean isLeapMonth;
+
+        System.out.print("Enter year: ");
+        year = input.nextInt();
+
+        // Leap year logic
+        isLeapMonth = (year % 4 == 0);
+
+        isLeapMonth = isLeapMonth && (year % 100 != 0);
+
+        isLeapMonth = isLeapMonth || (year % 400 == 0);
+
+        if (isLeapMonth) {
+            System.out.println(year + " is a Leap Month.");
+        } else {
+            System.out.println(year + " is NOT a Leap Month.");
+        }
+
+        input.close();
+    }
+}
